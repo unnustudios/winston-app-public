@@ -71,9 +71,6 @@ code {
 
 .lead { font-size: 1.05rem; color: var(--muted); margin-bottom: 0.5rem; }
 .meta { color: var(--dim); font-size: 0.85rem; margin-top: 0; }
-.back { margin: 0 0 1.6rem; font-size: 0.9rem; }
-.back a { border-bottom: none; color: var(--dim); }
-.back a:hover { color: var(--accent); }
 
 footer {
   margin-top: 3rem;
@@ -81,3 +78,90 @@ footer {
   border-top: 1px solid var(--border);
 }
 footer p { color: var(--dim); font-size: 0.85rem; margin: 0; }
+
+/* Shared header, and the marketing page's hero and screenshot rows. The reading pages keep the
+   narrow column; only these three blocks are allowed to be wide. */
+
+header.site, .hero, .features {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+header.site a { border-bottom: none; }
+header.site .brand { color: var(--text); font-weight: 600; font-size: 1.05rem; }
+header.site nav a { color: var(--muted); font-size: 0.9rem; margin-left: 1.4rem; }
+header.site nav a:hover { color: var(--accent); }
+
+.hero, .feature {
+  display: grid;
+  grid-template-columns: 1fr 17rem;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background: radial-gradient(60% 70% at 78% 50%, rgba(139, 124, 248, 0.22), transparent 70%);
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.2rem;
+}
+.hero .lead { font-size: 1.15rem; max-width: 32rem; }
+.points { color: var(--text); font-size: 0.95rem; margin-top: 1.4rem; }
+
+.kicker {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 0.8rem;
+}
+
+.phone {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin: 0 auto;
+  border: 6px solid #0a0a12;
+  border-radius: 2.6rem;
+  outline: 1px solid rgba(236, 234, 246, 0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.feature { padding: 3.5rem 0; border-top: 1px solid var(--border); }
+.feature .phone { order: 2; }
+.feature:nth-child(even) { grid-template-columns: 17rem 1fr; }
+.feature:nth-child(even) .phone { order: 0; }
+.feature h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  border: none;
+}
+.feature p { font-size: 1.05rem; max-width: 30rem; }
+
+@media (max-width: 44rem) {
+  .hero, .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 2rem; }
+  .hero { padding-top: 2.5rem; padding-bottom: 2.5rem; background: none; }
+  .feature .phone { order: 2; }
+}
